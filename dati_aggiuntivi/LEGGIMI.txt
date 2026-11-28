@@ -1,0 +1,24 @@
+Cartella dei dati aggiuntivi di Planetarium Lab 3D
+==================================================
+
+Qui si depositano gli originali dei dati protetti (MIST, sequenza di Mamajek,
+cataloghi delle nebulose), cosi' come li distribuisce il titolare dei diritti.
+Il programma li riconosce da solo all'avvio, oppure con il pulsante
+"Cerca nella cartella" della finestra Info, e li integra senza altri passaggi.
+
+Questi dati non sono inclusi nel programma: si possono acquisire e usare solo
+con l'autorizzazione dei rispettivi titolari, da ottenere prima, a propria cura
+e sotto la propria responsabilita'. Elenco, titolari e condizioni: finestra Info.
+
+Additional data folder of Planetarium Lab 3D
+--------------------------------------------
+
+Place here the original files of the protected datasets (MIST, Mamajek sequence,
+nebula catalogues), as distributed by the rights holder. The program recognises
+them at start-up, or with the "Search the folder" button in the Info window, and
+integrates them with no further steps.
+
+These data are not included in the program: they may be obtained and used only
+with the authorisation of their rights holders, to be obtained in advance, at
+your own care and under your own responsibility. List, holders and conditions:
+Info window.

@@ -1,0 +1,3 @@
+Per aprire l'applicazione
+
+http://localhost:1250/

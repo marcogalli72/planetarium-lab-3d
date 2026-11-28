@@ -1,0 +1,21 @@
+{
+  "formato": "planetarium-scenario",
+  "versione": 1,
+  "titolo": {
+    "it": "Un Sole di una massa solare e mezza",
+    "en": "A Sun of one and a half solar masses"
+  },
+  "descrizione": {
+    "it": "Al posto del Sole una stella nata con una volta e mezza la sua massa, nella stessa fase evolutiva: è circa sette volte più luminosa, la zona abitabile si sposta oltre l'orbita di Marte e la sua vita in sequenza principale è molto più breve. I pianeti partono dalle posizioni e velocità di oggi.",
+    "en": "In place of the Sun, a star born with one and a half times its mass, at the same evolutionary stage: it is about seven times brighter, the habitable zone moves beyond the orbit of Mars and its main-sequence life is much shorter. The planets start from today's positions and velocities."
+  },
+  "data_utc": "2026-01-01T00:00:00Z",
+  "satelliti": false,
+  "effetti": {},
+  "modifiche": {},
+  "stella": {
+    "massa_iniziale": 1.5
+  },
+  "confronto": true,
+  "velocita": 3652500000.0
+}

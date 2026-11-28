@@ -1,0 +1,18 @@
+{
+  "formato": "planetarium-scenario",
+  "versione": 1,
+  "titolo": {
+    "it": "Il Sole diventa una gigante rossa",
+    "en": "The Sun becomes a red giant"
+  },
+  "descrizione": {
+    "it": "Il Sistema Solare di oggi lasciato evolvere per miliardi di anni: il Sole si espande, perde massa e le orbite si allargano; nella fase di gigante rossa la marea della stella trascina verso l'interno i pianeti vicini, che vengono inglobati. Rallenta sotto i 1000 anni al secondo per tornare al calcolo a N corpi.",
+    "en": "Today's Solar System left to evolve for billions of years: the Sun expands, loses mass and the orbits widen; in the red giant phase the star's tide drags the nearby planets inwards, and they are engulfed. Slow down below 1000 years per second to return to the N-body computation."
+  },
+  "data_utc": "2026-01-01T00:00:00Z",
+  "satelliti": false,
+  "effetti": {},
+  "modifiche": {},
+  "confronto": true,
+  "velocita": 36525000000.0
+}

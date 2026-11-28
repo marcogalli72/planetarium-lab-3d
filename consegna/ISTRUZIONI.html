@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planetarium Lab 3D: installazione</title>
+<style>
+  :root { --testo: #1d2330; --tenue: #5a6475; --fondo: #ffffff; --riquadro: #f3f5f9; --bordo: #d9dee8; --accento: #1f5fbf; --avviso: #fff6e0; --avviso-bordo: #e2b54a; }
+  body { margin: 0; background: var(--fondo); color: var(--testo); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .sotto { color: var(--tenue); margin: 0 0 28px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; padding-top: 12px; border-top: 1px solid var(--bordo); }
+  h2 .n { display: inline-block; width: 34px; height: 34px; line-height: 34px; text-align: center; border-radius: 50%; background: var(--accento); color: #fff; font-size: 18px; margin-right: 10px; }
+  a { color: var(--accento); }
+  ol, ul { padding-left: 24px; }
+  li { margin: 6px 0; }
+  .file { font-family: Consolas, monospace; background: var(--riquadro); border: 1px solid var(--bordo); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+  .riquadro { background: var(--riquadro); border: 1px solid var(--bordo); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  .avviso { background: var(--avviso); border: 1px solid var(--avviso-bordo); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { text-align: left; vertical-align: top; border: 1px solid var(--bordo); padding: 8px 10px; }
+  th { background: var(--riquadro); }
+  pre { background: var(--riquadro); border: 1px solid var(--bordo); border-radius: 6px; padding: 10px 14px; overflow-x: auto; }
+  @media print { h2 { break-after: avoid; } .riquadro, .avviso, table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Planetarium Lab 3D</h1>
+<p class="sotto">Istruzioni di installazione e avvio su un computer Windows, dal primo passo al programma aperto nel browser. Versione distribuibile gratuita 1.0.0.</p>
+
+<div class="riquadro">
+<p style="margin-top:0"><strong>In breve.</strong> Si installa una sola volta il programma gratuito Docker Desktop; poi si fa doppio clic su due file di questa cartella: <span class="file">1 - Installa Planetarium.bat</span> (una volta sola) e <span class="file">2 - Avvia Planetarium.bat</span> (ogni volta che si vuole usare il programma). Planetarium Lab 3D si apre nel browser e funziona senza collegamento a Internet: tutti i dati ridistribuibili sono già inclusi.</p>
+<p style="margin-bottom:0">La cartella si può copiare dove si preferisce (Documenti, Desktop, un altro disco): il programma non dipende dalla posizione della cartella e non usa altre cartelle del computer.</p>
+</div>
+
+<div class="avviso">
+<p style="margin-top:0"><strong>Dati inclusi e dati protetti.</strong> Il programma è gratuito e contiene soltanto dati la cui licenza ne consente la ridistribuzione. I dati della missione Gaia dell'Agenzia Spaziale Europea sono inclusi secondo la licenza CC BY-NC 3.0 IGO, che ne consente l'uso per finalità non commerciali; ogni uso commerciale, anche indiretto, richiede l'autorizzazione preventiva dell'ESA.</p>
+<p style="margin-bottom:0">Tre insiemi di dati usati dalla versione completa (tracce evolutive MIST, sequenza delle stelle nane di Mamajek, cataloghi delle nebulose del servizio VizieR) sono protetti e non sono inclusi: il programma usa al loro posto modelli e cataloghi aperti, e ogni funzione resta disponibile. Chi ottiene l'autorizzazione dei titolari può aggiungerli in seguito, come descritto in <a href="#protetti">Aggiungere i dati protetti</a>.</p>
+</div>
+
+<h2>Che cosa serve</h2>
+<ul>
+  <li>Un computer con Windows 10 (versione 22H2) o Windows 11 (versione 23H2 o successiva), a 64 bit.</li>
+  <li>Almeno 8 GB di memoria (RAM) e almeno 10 GB liberi sul disco.</li>
+  <li>La virtualizzazione attiva nel computer: quasi sempre lo è già; se non lo è, Docker Desktop lo segnala al primo avvio (vedi <a href="#problemi">Problemi frequenti</a>).</li>
+  <li>Il collegamento a Internet serve solo per scaricare Docker Desktop e il programma. Planetarium funziona completamente senza rete; la usa soltanto se si sceglie di riscaricare i dati con i pulsanti facoltativi della finestra Verifiche («Aggiorna i cataloghi» e «Scarica i dati dei satelliti») o di scaricare un dato protetto.</li>
+  <li>Requisiti completi sulla pagina ufficiale: <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Install Docker Desktop on Windows</a>.</li>
+</ul>
+
+<h2><span class="n">1</span>Scaricare e installare Docker Desktop</h2>
+<ol>
+  <li>Aprire la pagina <a href="https://www.docker.com/products/docker-desktop/">www.docker.com/products/docker-desktop</a>.</li>
+  <li>Fare clic su <strong>Download Docker Desktop</strong> e scegliere <strong>Download for Windows – AMD64</strong> (è la scelta giusta per quasi tutti i computer; <strong>ARM64</strong> serve solo per i computer con processore ARM, per esempio Snapdragon).</li>
+  <li>Al termine dello scaricamento, aprire la cartella <strong>Download</strong> e fare doppio clic sul file <span class="file">Docker Desktop Installer.exe</span>.</li>
+  <li>Se Windows chiede se consentire modifiche al dispositivo, rispondere <strong>Sì</strong>.</li>
+  <li>Nella schermata di configurazione lasciare selezionata la casella <strong>Use WSL 2 instead of Hyper-V</strong> e fare clic su <strong>OK</strong>.</li>
+  <li>Attendere la fine dell'installazione (alcuni minuti) e fare clic su <strong>Close</strong>. Se viene chiesto di riavviare il computer, riavviarlo.</li>
+</ol>
+
+<h2><span class="n">2</span>Aprire Docker Desktop la prima volta</h2>
+<ol>
+  <li>Aprire <strong>Docker Desktop</strong> dal menu Start.</li>
+  <li>Leggere e accettare le condizioni d'uso (<strong>Accept</strong>). Docker Desktop è gratuito per l'istruzione, per l'uso personale e per le piccole imprese; per le grandi organizzazioni e per gli enti pubblici le condizioni prevedono un abbonamento: in un ente o in un'azienda conviene far verificare il caso all'ufficio informatico (<a href="https://docs.docker.com/subscription/desktop-license/">condizioni di licenza di Docker Desktop</a>).</li>
+  <li>La richiesta di creare un account o di accedere si può saltare: fare clic su <strong>Skip</strong> (o <strong>Continue without signing in</strong>). Anche il questionario iniziale si può saltare.</li>
+  <li>Se compare una finestra che chiede di aggiornare WSL, seguire l'indicazione mostrata (di solito basta premere un tasto nella finestra nera che si apre) e poi riaprire Docker Desktop.</li>
+  <li>Attendere che in basso a sinistra compaia la scritta <strong>Engine running</strong> con un pallino verde. Docker Desktop è pronto.</li>
+</ol>
+
+<h2><span class="n">3</span>Copiare la cartella del programma</h2>
+<ol>
+  <li>Dalla pagina del progetto su GitHub, sezione <strong>Releases</strong>, scaricare il file <span class="file">planetarium-pro-1.0.0.zip</span>.</li>
+  <li>Fare clic destro sul file, scegliere <strong>Estrai tutto</strong> e poi <strong>Estrai</strong>, indicando una posizione a scelta, per esempio <strong>Documenti</strong>. Si ottiene la cartella <strong>Planetarium Lab 3D</strong>, che si può spostare dove si preferisce.</li>
+  <li>Non rinominare e non togliere i file contenuti nella cartella. Il file più grande, <span class="file">planetarium-pro-1.0.0.tar.gz</span> (circa 1,0 GB), contiene il programma con i dati inclusi.</li>
+</ol>
+
+<h2><span class="n">4</span>Installare Planetarium (una volta sola)</h2>
+<ol>
+  <li>Con Docker Desktop aperto, fare doppio clic sul file <span class="file">1 - Installa Planetarium.bat</span>.</li>
+  <li>Se compare la finestra blu <strong>Windows ha protetto il PC</strong>, fare clic su <strong>Ulteriori informazioni</strong> e poi su <strong>Esegui comunque</strong>. Windows mostra questo avviso per i file ricevuti da altri computer.</li>
+  <li>Si apre una finestra nera: attendere la scritta <strong>Installazione completata</strong> (da uno a cinque minuti) e premere un tasto per chiuderla.</li>
+</ol>
+
+<h2><span class="n">5</span>Avviare il programma</h2>
+<ol>
+  <li>Fare doppio clic sul file <span class="file">2 - Avvia Planetarium.bat</span>.</li>
+  <li>Dopo pochi secondi il browser si apre sulla pagina di Planetarium Lab 3D, all'indirizzo <a href="http://localhost:1250">http://localhost:1250</a>. Conviene salvare l'indirizzo tra i preferiti.</li>
+  <li>Al primo avvio il programma prepara i suoi dati, copiandoli dall'immagine dopo averne controllato l'integrità: richiede alcuni minuti, durante i quali un messaggio in basso mostra l'avanzamento. Gli avvii successivi del programma richiedono pochi secondi.</li>
+  <li>A ogni apertura della pagina il browser carica le stelle: quelle vicine al Sole e, nella vista della Galassia, quasi tre milioni di stelle. Secondo il computer, il caricamento richiede da alcuni secondi ad alcuni minuti; nel frattempo il programma si può già usare e le stelle compaiono man mano.</li>
+  <li>Il programma rimane in funzione anche chiudendo il browser: per riaprirlo basta tornare allo stesso indirizzo.</li>
+</ol>
+
+<h2><span class="n">6</span>Le volte successive</h2>
+<ul>
+  <li><strong>Per usare il programma:</strong> aprire Docker Desktop, attendere <strong>Engine running</strong>, poi doppio clic su <span class="file">2 - Avvia Planetarium.bat</span>.</li>
+  <li><strong>Per fermarlo:</strong> doppio clic su <span class="file">3 - Arresta Planetarium.bat</span>. Chiudendo Docker Desktop si ferma comunque anche Planetarium.</li>
+  <li>Se il programma non viene arrestato, si riavvia da solo ogni volta che Docker Desktop è in funzione.</li>
+</ul>
+
+<h2 id="problemi">Problemi frequenti</h2>
+<table>
+  <tr><th>Che cosa succede</th><th>Che cosa fare</th></tr>
+  <tr><td>La finestra nera dice <strong>Docker Desktop non è in funzione</strong>.</td><td>Aprire Docker Desktop dal menu Start, attendere <strong>Engine running</strong> e fare di nuovo doppio clic sul file.</td></tr>
+  <tr><td>Docker Desktop segnala che la virtualizzazione non è attiva (<em>Virtualization support not detected</em>).</td><td>La virtualizzazione va attivata nelle impostazioni del computer (BIOS o UEFI). È un'operazione da far eseguire all'ufficio informatico; indicazioni ufficiali: <a href="https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/topics/#virtualization">Docker, Virtualization</a>.</td></tr>
+  <tr><td>La finestra nera dice che l'avvio non è riuscito e cita la <strong>porta</strong>.</td><td>Un altro programma usa già la porta 1250. Aprire il file <span class="file">.env</span> della cartella con il Blocco note (clic destro, <strong>Apri con</strong>, <strong>Blocco note</strong>), sostituire <strong>PORTA=1250</strong> con <strong>PORTA=1260</strong>, salvare e fare di nuovo doppio clic su <span class="file">2 - Avvia Planetarium.bat</span>. L'indirizzo diventa <a href="http://localhost:1260">http://localhost:1260</a>.</td></tr>
+  <tr><td>Le stelle non compaiono subito, oppure la pagina è lenta nei primi minuti.</td><td>È normale: il caricamento delle stelle, e al primo avvio la preparazione dei dati, richiedono alcuni minuti. Attendere senza ricaricare la pagina.</td></tr>
+  <tr><td>Il browser mostra <strong>Impossibile raggiungere il sito</strong>.</td><td>Attendere qualche secondo e ricaricare la pagina (tasto F5): al primo avvio il programma può impiegare fino a un minuto per essere pronto.</td></tr>
+  <tr><td>La finestra nera dice <strong>Il programma non è ancora installato</strong>.</td><td>Eseguire prima il passo 4.</td></tr>
+  <tr><td>L'installazione si interrompe per mancanza di spazio.</td><td>Liberare spazio sul disco (servono almeno 10 GB) e ripetere il passo 4.</td></tr>
+</table>
+
+<h2 id="protetti">Aggiungere i dati protetti (facoltativo)</h2>
+<p>La finestra <strong>Info</strong> del programma elenca i tre dati protetti, con il titolare, le condizioni, il collegamento alla fonte e il sostituto in uso. Chi ottiene l'autorizzazione del titolare dei diritti li aggiunge in uno dei due modi seguenti; il programma li riconosce, li controlla e li usa da quel momento al posto del sostituto, senza altri passaggi.</p>
+<ol>
+  <li><strong>Con il pulsante.</strong> Nella finestra Info, sezione «Dati protetti», premere <strong>Ho l'autorizzazione: scarica e installa</strong> accanto al dato, spuntare la casella della dichiarazione e premere <strong>Scarica e installa</strong>. Serve il collegamento a Internet.</li>
+  <li><strong>Con la cartella.</strong> Copiare gli originali ricevuti dal titolare nella cartella <span class="file">dati_aggiuntivi</span> di questa cartella. Il programma li cerca a ogni avvio; per integrarli subito, premere <strong>Cerca nella cartella</strong> nella finestra Info.</li>
+</ol>
+<div class="riquadro">
+<p style="margin:0">I dati protetti non sono inclusi nel programma né forniti dai suoi autori. Acquisirli e usarli richiede l'autorizzazione dei rispettivi titolari, da ottenere prima, a propria cura e sotto la propria responsabilità: avviando lo scaricamento o depositando un dato nella cartella <span class="file">dati_aggiuntivi</span>, l'utente dichiara di disporne. La dichiarazione legale completa è nella finestra Info.</p>
+</div>
+
+<h2>Disinstallare</h2>
+<ol>
+  <li>Doppio clic su <span class="file">4 - Disinstalla Planetarium.bat</span> e conferma con il tasto <strong>S</strong>: il programma e i suoi dati vengono tolti da Docker. La cartella <span class="file">dati_aggiuntivi</span>, con gli eventuali dati protetti depositati, resta dov'è.</li>
+  <li>Si può poi cancellare la cartella <strong>Planetarium Lab 3D</strong>.</li>
+  <li>Se Docker Desktop non serve più: menu Start, <strong>Impostazioni</strong>, <strong>App</strong>, <strong>App installate</strong>, <strong>Docker Desktop</strong>, <strong>Disinstalla</strong>.</li>
+</ol>
+
+<h2>Contenuto della cartella</h2>
+<table>
+  <tr><th>File</th><th>A che cosa serve</th></tr>
+  <tr><td><span class="file">ISTRUZIONI.html</span></td><td>queste istruzioni</td></tr>
+  <tr><td><span class="file">1 - Installa Planetarium.bat</span></td><td>carica il programma in Docker (una volta sola)</td></tr>
+  <tr><td><span class="file">2 - Avvia Planetarium.bat</span></td><td>avvia il programma e apre il browser</td></tr>
+  <tr><td><span class="file">3 - Arresta Planetarium.bat</span></td><td>ferma il programma</td></tr>
+  <tr><td><span class="file">4 - Disinstalla Planetarium.bat</span></td><td>toglie il programma e i suoi dati da Docker</td></tr>
+  <tr><td><span class="file">planetarium-pro-1.0.0.tar.gz</span></td><td>il programma con i dati inclusi</td></tr>
+  <tr><td><span class="file">docker-compose.yml</span>, <span class="file">.env</span></td><td>impostazioni di avvio; nel file <span class="file">.env</span> si cambia la porta</td></tr>
+  <tr><td><span class="file">dati_aggiuntivi</span></td><td>cartella per gli originali dei dati protetti, da chi ne ha l'autorizzazione</td></tr>
+  <tr><td><span class="file">LICENSE.txt</span>, <span class="file">TERMINI_AGGIUNTIVI.md</span>, <span class="file">LICENZE_DATI.md</span></td><td>licenza del programma (GPL-3.0), termini aggiuntivi e licenze dei dati inclusi</td></tr>
+</table>
+
+<h2>Su Mac o Linux</h2>
+<p>Docker Desktop esiste anche per macOS e Linux (<a href="https://docs.docker.com/desktop/">documentazione ufficiale</a>). I file .bat funzionano solo su Windows: su questi sistemi si apre il Terminale nella cartella del programma e si scrivono i comandi seguenti.</p>
+<pre>docker load -i planetarium-pro-1.0.0.tar.gz          # installazione, una volta sola
+docker compose up -d                                  # avvio; poi aprire http://localhost:1250
+docker compose stop                                   # arresto</pre>
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Versione distribuibile: nomi e porta diversi dal Planetarium originale, per non sovrapporsi.
+name: planetarium-pro
+services:
+  planetarium:
+    build: .
+    image: planetarium-pro:0.1
+    container_name: planetarium-pro
+    # porta sul computer: si cambia nel file .env (PORTA=...); dentro il contenitore resta 1240
+    ports:
+      - "${PORTA:-1250}:1240"
+    volumes:
+      - ./dati:/dati
+      # originali dei dati protetti, depositati da chi ha l'autorizzazione del titolare
+      - ./dati_aggiuntivi:/dati_aggiuntivi
+    restart: unless-stopped

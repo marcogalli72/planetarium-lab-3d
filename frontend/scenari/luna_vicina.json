@@ -1,0 +1,25 @@
+{
+  "formato": "planetarium-scenario",
+  "versione": 1,
+  "titolo": {
+    "it": "La Luna a metà distanza",
+    "en": "The Moon at half distance"
+  },
+  "descrizione": {
+    "it": "La Luna su un'orbita grande la metà: il mese dura poco più di nove giorni e le maree della Terra la allontanano circa 45 volte più in fretta: nel modello a ritardo costante il ritmo cresce come la distanza elevata alla meno undici mezzi.",
+    "en": "The Moon on an orbit half as large: the month lasts just over nine days and the Earth's tides push it away about 45 times faster: in the constant time lag model the rate scales as the distance to the power of minus eleven halves."
+  },
+  "data_utc": "2026-01-01T00:00:00Z",
+  "satelliti": false,
+  "effetti": {},
+  "modifiche": {
+    "luna": {
+      "orbita": {
+        "a_km": 192200,
+        "e": 0.0549
+      }
+    }
+  },
+  "confronto": true,
+  "velocita": 1
+}

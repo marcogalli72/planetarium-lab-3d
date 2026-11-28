@@ -1,0 +1,22 @@
+{
+  "formato": "planetarium-scenario",
+  "versione": 1,
+  "titolo": {
+    "it": "Giove grande come una stella nana",
+    "en": "Jupiter as massive as a dwarf star"
+  },
+  "descrizione": {
+    "it": "Giove con 80 volte la sua massa, circa il minimo per accendere la fusione dell'idrogeno. Il Sole e Giove diventano una coppia: guarda come si muove il Sole e come si deformano le orbite di Saturno e degli altri pianeti.",
+    "en": "Jupiter with 80 times its mass, about the minimum to ignite hydrogen fusion. The Sun and Jupiter become a pair: watch how the Sun moves and how the orbits of Saturn and the other planets are deformed."
+  },
+  "data_utc": "2026-01-01T00:00:00Z",
+  "satelliti": false,
+  "effetti": {},
+  "modifiche": {
+    "giove": {
+      "massa": 80
+    }
+  },
+  "confronto": true,
+  "velocita": 365.25
+}

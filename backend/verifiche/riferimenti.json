@@ -1,0 +1,90 @@
+{
+  "horizons_terra_marte": {
+    "descrizione": "Vettore geometrico di Marte (499, centro del pianeta) rispetto al centro della Terra (500@399), ICRF, km e km/s, senza correzioni di tempo-luce (VEC_CORR=NONE), tempo TDB.",
+    "fonte": "JPL Horizons, API horizons.api, interrogata il 25 novembre 2026",
+    "richiesta": "COMMAND='499' CENTER='500@399' EPHEM_TYPE='VECTORS' REF_PLANE='FRAME' REF_SYSTEM='ICRF' VEC_CORR='NONE' OUT_UNITS='KM-S' TIME_TYPE='TDB'",
+    "nota": "Horizons usa DE441 e la soluzione dei satelliti di Marte; il motore usa DE440 e il baricentro del sistema di Marte, distante pochi metri dal centro del pianeta.",
+    "valori": [
+      {
+        "jd_tdb": 2451545.0,
+        "data_tdb": "2000-01-01 12:00",
+        "pos_km": [
+          234547174.3192725,
+          -132547798.1648062,
+          -63085880.78369606
+        ],
+        "vel_km_s": [
+          30.95693247420349,
+          28.93646200791651,
+          13.11456571959703
+        ]
+      },
+      {
+        "jd_tdb": 2461369.5,
+        "data_tdb": "2026-11-25 00:00",
+        "pos_km": [
+          -157968370.7569292,
+          83547947.95304826,
+          43758456.88920113
+        ],
+        "vel_km_s": [
+          5.260043360677958,
+          -19.05531694328579,
+          -7.841296357053761
+        ]
+      },
+      {
+        "jd_tdb": 2488234.5,
+        "data_tdb": "2100-06-15 00:00",
+        "pos_km": [
+          -182610106.3028632,
+          267919596.2692401,
+          124795309.2061401
+        ],
+        "vel_km_s": [
+          -42.27651231008135,
+          -12.55626927595938,
+          -5.497463977125575
+        ]
+      }
+    ]
+  },
+  "obliquita_nasa": {
+    "descrizione": "Inclinazione dell'asse di rotazione rispetto al piano dell'orbita (gradi).",
+    "fonte": "NASA Planetary Fact Sheet (valori arrotondati al decimo di grado)",
+    "tolleranza_gradi": 0.15,
+    "valori": {
+      "mercurio": 0.034,
+      "venere": 177.4,
+      "terra": 23.4,
+      "luna": 6.68,
+      "marte": 25.2,
+      "giove": 3.1,
+      "saturno": 26.7,
+      "urano": 97.8,
+      "nettuno": 28.3
+    }
+  },
+  "horizons_sub_osservatore": {
+    "descrizione": "Punto sub-osservatore (centro del disco visto dal centro della Terra), quantita' 14 di Horizons, 2026-11-25 00:00 TT.",
+    "fonte": "JPL Horizons, API horizons.api, interrogata il 25 novembre 2026",
+    "richiesta": "CENTER='500@399' EPHEM_TYPE='OBSERVER' QUANTITIES='14' TLIST='2461369.5' TIME_TYPE='TT'",
+    "tolleranza_gradi": 0.05,
+    "valori": [
+      {
+        "corpo": "luna",
+        "jd_tdb": 2461369.5,
+        "lon": 358.254821,
+        "lat": -6.346512,
+        "convenzione": "est_centrica"
+      },
+      {
+        "corpo": "marte",
+        "jd_tdb": 2461369.5,
+        "lon": 227.221568,
+        "lat": 22.451606,
+        "convenzione": "ovest_grafica"
+      }
+    ]
+  }
+}

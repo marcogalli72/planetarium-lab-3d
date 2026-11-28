@@ -1,0 +1,22 @@
+{
+  "formato": "planetarium-scenario",
+  "versione": 1,
+  "titolo": {
+    "it": "Il Sole perde metà della massa",
+    "en": "The Sun loses half of its mass"
+  },
+  "descrizione": {
+    "it": "La massa del Sole dimezzata di colpo: con la stessa velocità ogni pianeta si trova su un'orbita più ampia, o non più legata. Le sagome mostrano dove sarebbero oggi i pianeti reali.",
+    "en": "The Sun's mass suddenly halved: with the same velocity every planet finds itself on a wider orbit, or no longer bound. The outlines show where the real planets would be."
+  },
+  "data_utc": "2026-01-01T00:00:00Z",
+  "satelliti": false,
+  "effetti": {},
+  "modifiche": {
+    "sole": {
+      "massa": 0.5
+    }
+  },
+  "confronto": true,
+  "velocita": 365.25
+}

@@ -1,0 +1,31 @@
+# Licenze dei dati
+
+Il codice del Planetarium è distribuito con licenza GPL-3.0. I dati restano dei loro autori, con le licenze qui sotto; ogni file incluso è identico a quello ottenuto dalla fonte originale con la richiesta indicata in `elenco.json`, salvo la riduzione al formato compatto descritta nel modulo che lo legge.
+
+| File | Contenuto | Licenza | Citazione richiesta | Incluso |
+|---|---|---|---|---|
+| `de440s.bsp` | JPL DE440 (versione ridotta, dal 1849 al 2150) | NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione | Park, R. S. et al. 2021, AJ 161, 105, doi:10.3847/1538-3881/abd414 | sì |
+| `satelliti_giove.bsp` | JPL JUP365: Giove, Io, Europa, Ganimede, Callisto (dal 1849 al 2150) | NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione | NASA/JPL Solar System Dynamics, effemeride dei satelliti JUP365 (ssd.jpl.nasa.gov, file jup365.bsp) | sì |
+| `satelliti_saturno.bsp` | JPL SAT441: Saturno, Mimas, Encelado, Teti, Dione, Rea, Titano, Giapeto (dal 1849 al 2150) | NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione | NASA/JPL Solar System Dynamics, effemeride dei satelliti SAT441 (ssd.jpl.nasa.gov, file sat441l.bsp) | sì |
+| `satelliti_urano.bsp` | JPL URA184: Urano, Ariel, Umbriel, Titania, Oberon, Miranda (dal 1849 al 2150) | NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione | NASA/JPL Solar System Dynamics, effemeride dei satelliti URA184 (ssd.jpl.nasa.gov, file ura184.bsp) | sì |
+| `satelliti_nettuno.bsp` | JPL NEP098: Nettuno e Tritone (dal 1849 al 2150) | NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione | NASA/JPL Solar System Dynamics, effemeride dei satelliti NEP098 (ssd.jpl.nasa.gov, file nep098.bsp) | sì |
+| `satelliti_plutone.bsp` | JPL PLU060: Plutone e Caronte (dal 1849 al 2150) | NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione | NASA/JPL Solar System Dynamics, effemeride dei satelliti PLU060 (ssd.jpl.nasa.gov, file plu060.bsp) | sì |
+| `mist_feh0.npz` | MIST v1.2, [Fe/H] = 0, v/vcrit = 0,4 (Choi et al. 2016) | © MIST, all rights reserved (mist.science): nessuna licenza di ridistribuzione | Choi, J. et al. 2016, ApJ 823, 102; Dotter, A. 2016, ApJS 222, 8 | no: si scarica dalla fonte |
+| `mist_massicce_feh0.npz` | MIST v1.2, [Fe/H] = 0, v/vcrit = 0,4, stelle da 9 masse solari con i nuclei (Choi et al. 2016) | © MIST, all rights reserved (mist.science): nessuna licenza di ridistribuzione | Choi, J. et al. 2016, ApJ 823, 102; Dotter, A. 2016, ApJS 222, 8 | no: si scarica dalla fonte |
+| `gcns.npz` | Gaia Catalogue of Nearby Stars (Smart et al. 2021), archivio Gaia ESA | CC BY-NC 3.0 IGO (dati Gaia, ESA) | Gaia Collaboration, Smart, R. L. et al. 2021, A&A 649, A6; dati della missione Gaia dell'ESA, elaborati dal Gaia DPAC | sì |
+| `hyg.npz` | HYG v4.1 (astronexus) | CC BY-SA 4.0 | HYG Stellar Database v4.1, D. Nash (astronexus); Hipparcos, van Leeuwen 2007 | sì |
+| `mamajek.txt` | E. Mamajek, A Modern Mean Dwarf Stellar Color and Effective Temperature Sequence | nessuna licenza indicata nel file: se ne chiede la citazione | Pecaut, M. J. & Mamajek, E. E. 2013, ApJS 208, 9 | no: si scarica dalla fonte |
+| `esopianeti.csv` | NASA Exoplanet Archive, Planetary Systems Composite Parameters | NASA Exoplanet Archive (NASA/Caltech-IPAC), con il ringraziamento richiesto dall'archivio | This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program; Christiansen et al. 2025, PSJ, doi:10.3847/PSJ/ade3c2 | sì |
+| `gaia_dr3_g12.npz` | Gaia DR3, gaia_source: G < 12, parallax_over_error > 5, parallasse fino a 10 mas | CC BY-NC 3.0 IGO (dati Gaia, ESA) | Gaia Collaboration, Vallenari, A. et al. 2023, A&A 674, A1; dati della missione Gaia dell'ESA, elaborati dal Gaia DPAC | sì |
+| `nebulose.npz` | Nebulose: regioni HII WISE, nebulose a riflessione di Magakian, oscure di Lynds, planetarie HASH con Gaia EDR3, resti di supernova di Green, ammassi di Kuhn | nessuna licenza aperta per WISE, Magakian, Lynds, HASH, Chornay e Walton, Gonzalez-Santamaria e colleghi, Kuhn e colleghi: serve il permesso dei titolari | Anderson et al. 2014, ApJS 212, 1; Magakian 2003, A&A 399, 141; Lynds 1962, ApJS 7, 1; Parker, Bojicic & Frew 2016, J. Phys. Conf. Ser. 728, 032008; Chornay & Walton 2021, A&A 656, A110; Gonzalez-Santamaria et al. 2021, A&A 656, A51; Green 2025, VizieR VII/297; Ranasinghe & Leahy 2023, ApJS 265, 53; Kuhn et al. 2019, ApJ 870, 32; VizieR: Ochsenbein, Bauer & Marcout 2000, A&AS 143, 23 | no: si scarica dalla fonte |
+| `nebulose_aperte.npz` | Nebulose: OpenNGC (NGC.csv e addendum.csv) e resti di supernova di Ranasinghe e Leahy 2023 | OpenNGC: CC BY-SA 4.0; Ranasinghe e Leahy 2023: CC BY 4.0; le parallassi riportate da OpenNGC sono di origine Gaia (CC BY-NC 3.0 IGO) | OpenNGC, M. Verga, github.com/mattiaverga/OpenNGC; Ranasinghe & Leahy 2023, ApJS 265, 53; VizieR: Ochsenbein, Bauer & Marcout 2000, A&AS 143, 23 | sì |
+| `piccoli_corpi.npz` | JPL SSD, elementi orbitali di asteroidi numerati, non numerati e comete | NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione | NASA/JPL Solar System Dynamics (ssd.jpl.nasa.gov), tabelle ELEMENTS.NUMBR, ELEMENTS.UNNUM ed ELEMENTS.COMET | sì |
+
+## Codice e relazioni di terzi
+
+| Elemento | Uso | Licenza | Citazione |
+|---|---|---|---|
+| COSMIC 4.3.6 (cosmic-popsynth) | formule SSE dell'evoluzione stellare, in uso quando le tracce MIST non sono installate | MIT | Breivik, K. et al. 2020, ApJ 898, 71; Hurley, J. R., Pols, O. R. & Tout, C. A. 2000, MNRAS 315, 543 |
+| colte (L. Casagrande) | coefficienti della relazione fra colore BP-RP e temperatura, in `backend/motore/temperatura.py` con l'avviso MIT | MIT | Casagrande, L. et al. 2021, MNRAS 507, 2684 |
+| Temperature GSP-Phot di Gaia DR3 | mediane per intervallo di colore, agli estremi caldo e freddo della relazione | CC BY-NC 3.0 IGO (dati Gaia, ESA) | Andrae, R. et al. 2023, A&A 674, A27 |
+| Formula di Ballesteros | temperatura dal colore B-V per le stelle solo Hipparcos | formula pubblicata, implementata nel codice del programma | Ballesteros, F. J. 2012, EPL 97, 34008 |

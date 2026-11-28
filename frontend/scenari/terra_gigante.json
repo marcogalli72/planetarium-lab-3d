@@ -1,0 +1,22 @@
+{
+  "formato": "planetarium-scenario",
+  "versione": 1,
+  "titolo": {
+    "it": "Una Terra larga quanto l'orbita della Luna",
+    "en": "An Earth as wide as the Moon's orbit"
+  },
+  "descrizione": {
+    "it": "Il raggio della Terra moltiplicato per 60, con la stessa massa: la Luna, al perigeo, entra nella superficie. Il motore rileva la collisione lungo il passo di calcolo e fonde i due corpi conservando massa e quantità di moto.",
+    "en": "The Earth's radius multiplied by 60, with the same mass: at perigee the Moon enters the surface. The engine detects the collision along the integration step and merges the two bodies, conserving mass and momentum."
+  },
+  "data_utc": "2026-01-01T00:00:00Z",
+  "satelliti": false,
+  "effetti": {},
+  "modifiche": {
+    "terra": {
+      "raggio": 60
+    }
+  },
+  "confronto": true,
+  "velocita": 0.25
+}

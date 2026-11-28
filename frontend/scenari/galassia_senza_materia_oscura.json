@@ -1,0 +1,21 @@
+{
+  "formato": "planetarium-scenario",
+  "versione": 1,
+  "titolo": {
+    "it": "La Via Lattea senza materia oscura",
+    "en": "The Milky Way without dark matter"
+  },
+  "descrizione": {
+    "it": "Il modello della Via Lattea di McMillan (2017) senza l'alone di materia oscura, con le stelle, i dischi di gas e il bulge invariati e il Sole alla velocità misurata oggi. La velocità circolare alla distanza del Sole scende a circa 177 km/s, contro i 233 del modello completo: il Sole va troppo veloce per la massa visibile e la sua orbita, ancora legata, si allarga fino a circa 45 kpc dal centro. Apri il pannello della Galassia per la curva di rotazione e l'orbita del Sole.",
+    "en": "The Milky Way model of McMillan (2017) without the dark matter halo, with the stars, the gas discs and the bulge unchanged and the Sun at the velocity measured today. The circular velocity at the Sun's distance drops to about 177 km/s, against 233 for the full model: the Sun moves too fast for the visible mass and its orbit, still bound, widens to about 45 kpc from the centre. Open the Galaxy panel for the rotation curve and the orbit of the Sun."
+  },
+  "data_utc": null,
+  "satelliti": false,
+  "effetti": {},
+  "modifiche": {},
+  "galassia": {
+    "fattore_alone": 0
+  },
+  "confronto": false,
+  "vista": "galassia"
+}

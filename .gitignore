@@ -1,0 +1,26 @@
+dati/
+__pycache__/
+*.pyc
+.venv/
+venv/
+# copia di riferimento dei dati: nel repository solo l'elenco e le licenze (i file vanno su Zenodo)
+dati_base/*
+!dati_base/elenco.json
+!dati_base/LICENZE_DATI.md
+
+# costruzione della consegna Docker: immagine salvata e zip (costruzione/immagine_pro)
+costruzione/
+
+# documenti di lavoro interni, non pubblicati
+PIANO.md
+PIANO_DISTRIBUZIONE.md
+VERIFICA_*.md
+CONFRONTO_*.md
+RICERCA_STATO_DELLARTE.md
+strumenti/richieste_permesso.md
+*.ipynb
+Logo_Hit_It_Off.PNG
+
+# dati protetti depositati da chi ne ha l'autorizzazione: mai nel repository
+dati_aggiuntivi/*
+!dati_aggiuntivi/LEGGIMI.txt

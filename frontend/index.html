@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planetarium Lab 3D</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/stile.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js" } }
+  </script>
+</head>
+<body>
+  <header class="barra">
+    <div class="marchio">
+      <img src="img/logo.png" alt="">
+      <div>
+        <h1><span class="nome-lungo">Planetarium Lab 3D</span><span class="nome-corto" title="Planetarium Lab 3D">PL3D</span></h1>
+        <p data-i18n="sottotitolo"></p>
+      </div>
+    </div>
+    <form id="modulo-cerca" class="cerca">
+      <input id="cerca" list="elenco-corpi" autocomplete="off" data-i18n-placeholder="cerca">
+      <datalist id="elenco-corpi"></datalist>
+    </form>
+    <div class="strumenti">
+      <button id="btn-ritorno" class="primario" data-i18n="ritorno" hidden></button>
+      <button id="btn-lab" data-i18n="esperimenti"></button>
+      <button id="btn-misura" data-i18n="misura"></button>
+      <button id="btn-sistema" data-i18n="sistema_solare"></button>
+      <button id="btn-galassia" data-i18n="galassia"></button>
+      <button id="btn-gruppo" data-i18n="gruppo_locale"></button>
+      <button id="btn-universo" data-i18n="universo"></button>
+      <label class="scala"><span class="etichetta-scala" data-i18n="dimensioni"></span>
+        <select id="scala">
+          <option value="1" data-i18n="dim_reali"></option>
+          <option value="10">× 10</option>
+          <option value="100">× 100</option>
+        </select>
+      </label>
+      <button id="btn-verifiche" data-i18n="verifiche"></button>
+      <div class="lingua"><button data-lingua="it">IT</button><button data-lingua="en">EN</button></div>
+      <button id="btn-info" data-i18n="info"></button>
+    </div>
+  </header>
+
+  <main id="vista">
+    <div id="etichette"></div>
+    <button id="btn-navigazione" class="interruttore-navigazione" aria-pressed="false" data-i18n="solo_navigazione"></button>
+    <div id="avviso-scala" class="striscia" hidden></div>
+    <div id="avviso-galassia" class="striscia alta" hidden></div>
+  </main>
+
+  <aside id="pannello" class="riquadro" hidden></aside>
+
+  <section id="misura" class="riquadro" hidden>
+    <header><h2 data-i18n="misura_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+    <div id="misura-contenuto"></div>
+  </section>
+
+  <section id="piccoli" class="riquadro" hidden>
+    <header><h2 data-i18n="asteroidi_comete"></h2><button class="chiudi" aria-label="×">×</button></header>
+    <div id="piccoli-contenuto"></div>
+  </section>
+
+  <section id="laboratorio" class="riquadro" hidden>
+    <header><h2 data-i18n="esperimenti"></h2><button class="chiudi" aria-label="×">×</button></header>
+    <div id="laboratorio-contenuto"></div>
+    <input type="file" id="lab-file" accept=".json,application/json" hidden>
+  </section>
+
+  <footer class="tempo">
+    <div class="comandi-sim">
+      <button type="button" id="btn-verso" class="icona" data-i18n-title="verso_titolo">◀◀</button>
+      <button type="button" id="btn-play" class="icona primario" data-i18n-title="play_titolo">▶</button>
+      <select id="velocita" data-i18n-title="velocita_titolo"></select>
+      <label class="spunta"><input type="checkbox" id="chk-satelliti"> <span data-i18n="satelliti"></span></label>
+      <label class="spunta"><input type="checkbox" id="chk-scie" checked> <span data-i18n="scie"></span></label>
+      <label class="spunta"><input type="checkbox" id="chk-za" checked> <span data-i18n="zona_abitabile"></span></label>
+      <label class="spunta"><input type="checkbox" id="chk-bracci"> <span data-i18n="bracci_galattici"></span></label>
+      <label class="scala"><span data-i18n="nebulose"></span> <select id="sel-nebulose"><option value="tutte" data-i18n="neb_filtro_tutte"></option><option value="emissione" data-i18n="neb_filtro_emissione"></option><option value="riflessione" data-i18n="neb_filtro_riflessione"></option><option value="oscura" data-i18n="neb_filtro_oscura"></option><option value="planetaria" data-i18n="neb_filtro_planetaria"></option><option value="resto_supernova" data-i18n="neb_filtro_resto_supernova"></option><option value="diffusa" data-i18n="neb_filtro_diffusa"></option><option value="nessuna" data-i18n="neb_filtro_nessuna"></option></select></label>
+      <button type="button" id="btn-piccoli" data-i18n="asteroidi_comete"></button>
+      <label class="mag-limite" data-i18n-title="mag_limite_titolo"><span data-i18n="mag_limite"></span>
+        <input type="range" id="mag-limite" min="2" max="21" step="0.5" value="8"><output id="mag-limite-valore">8</output></label>
+    </div>
+    <form id="modulo-data">
+      <label><span data-i18n="data"></span> <input id="data" type="datetime-local" step="60" required> UTC</label>
+      <button type="submit" class="primario" data-i18n="vai"></button>
+      <button type="button" id="btn-adesso" data-i18n="adesso"></button>
+    </form>
+    <span id="info-sim" class="secondario"></span>
+    <div class="info-tempo">
+      <span id="data-tdb" class="secondario"></span>
+      <span id="intervallo" class="secondario"></span>
+      <span class="secondario" data-i18n="sistema"></span>
+    </div>
+  </footer>
+
+  <div id="kirkwood" class="velo" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="kw_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="kirkwood-contenuto"></div>
+    </div>
+  </div>
+
+  <div id="g710" class="velo" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="g7_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="g710-contenuto"></div>
+    </div>
+  </div>
+
+  <div id="collasso" class="velo" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="cl_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="collasso-contenuto"></div>
+    </div>
+  </div>
+
+  <div id="info" class="velo" hidden>
+    <div class="dialogo info" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="info_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="info-contenuto"></div>
+    </div>
+  </div>
+
+  <div id="dichiarazione" class="velo" hidden>
+    <div class="dialogo info" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="prot_dialogo_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="dichiarazione-contenuto"></div>
+      <label class="dichiarazione-casella"><input type="checkbox" id="dichiarazione-spunta"> <span data-i18n="prot_dichiaro"></span></label>
+      <div class="azioni centrate">
+        <button type="button" id="dichiarazione-conferma" class="primario" data-i18n="prot_scarica_installa" disabled></button>
+        <button type="button" id="dichiarazione-annulla" data-i18n="annulla"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="formazione" class="velo" hidden>
+    <div class="dialogo largo" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="fo_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="formazione-contenuto"></div>
+    </div>
+  </div>
+
+  <div id="orizzonte" class="velo" hidden>
+    <div class="dialogo largo" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="or_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="orizzonte-contenuto"></div>
+    </div>
+  </div>
+
+  <div id="p9" class="velo" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="p9_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="p9-contenuto"></div>
+    </div>
+  </div>
+
+  <div id="verifiche" class="velo" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true">
+      <header><h2 data-i18n="verifiche_titolo"></h2><button class="chiudi" aria-label="×">×</button></header>
+      <div id="verifiche-contenuto"></div>
+    </div>
+  </div>
+
+  <div id="partenza" class="velo" hidden>
+    <form id="partenza-modulo" class="dialogo piccolo" role="dialog" aria-modal="true">
+      <h2 data-i18n="partenza_titolo"></h2>
+      <p id="partenza-testo"></p>
+      <label><span data-i18n="data"></span> <input id="partenza-data" type="datetime-local" step="60" required> UTC</label>
+      <div class="azioni centrate">
+        <button type="submit" class="primario" data-i18n="partenza_avvia"></button>
+        <button type="button" id="partenza-annulla" data-i18n="annulla"></button>
+      </div>
+    </form>
+  </div>
+
+  <div id="preparazione" class="velo">
+    <div class="dialogo piccolo">
+      <img src="img/logo.png" alt="" class="logo-grande">
+      <h2>Planetarium Lab 3D</h2>
+      <p id="preparazione-testo">…</p>
+      <div class="barra-avanzamento"><div id="preparazione-barra"></div></div>
+    </div>
+  </div>
+
+  <div id="avviso" class="avviso" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

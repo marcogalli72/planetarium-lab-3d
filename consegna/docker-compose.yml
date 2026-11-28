@@ -1,0 +1,23 @@
+# Planetarium Lab 3D, versione distribuibile: si usa con l'immagine caricata da «1 - Installa Planetarium.bat».
+# Nome fisso del progetto: il volume dei dati resta lo stesso anche se la cartella viene spostata o rinominata.
+name: planetarium-pro
+
+services:
+  planetarium:
+    image: planetarium-pro:1.0.0
+    container_name: planetarium-pro
+    # processo iniziale minimo: passa il segnale di arresto al programma, che si chiude subito
+    init: true
+    # porta sul computer: si cambia con PORTA=... nel file .env accanto a questo file
+    ports:
+      - "${PORTA:-1250}:1240"
+    volumes:
+      # volume interno di Docker: al primo avvio riceve la copia di riferimento dei dati contenuta
+      # nell'immagine, poi conserva i risultati delle verifiche
+      - dati_planetarium_pro:/dati
+      # originali dei dati protetti, depositati da chi ha l'autorizzazione dei titolari
+      - ./dati_aggiuntivi:/dati_aggiuntivi
+    restart: unless-stopped
+
+volumes:
+  dati_planetarium_pro:

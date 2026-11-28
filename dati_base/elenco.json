@@ -1,0 +1,144 @@
+{
+  "formato": "planetarium-dati-base",
+  "versione": 1,
+  "zenodo": null,
+  "file": {
+    "de440s.bsp": {
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "byte": 32726016,
+      "data_dati": "2026-11-25T08:03:56Z",
+      "sha256_sorgente": null,
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp",
+      "richiesta": null,
+      "licenza": "NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione",
+      "citazione": "Park, R. S. et al. 2021, AJ 161, 105, doi:10.3847/1538-3881/abd414"
+    },
+    "satelliti_giove.bsp": {
+      "sha256": "fb017da9471e3a86aac48e6313977726cf91f0ecc0d1b97055f39bcb1494d589",
+      "byte": 136016480,
+      "data_dati": "2026-11-27T12:21:39Z",
+      "sha256_sorgente": null,
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/satellites/bsp/jup365.bsp",
+      "richiesta": null,
+      "licenza": "NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione",
+      "citazione": "NASA/JPL Solar System Dynamics, effemeride dei satelliti JUP365 (ssd.jpl.nasa.gov, file jup365.bsp)"
+    },
+    "satelliti_saturno.bsp": {
+      "sha256": "b5f8d03a665a6626c81469f8caed7f9cdb242258ae08574024dabda9d14c6f42",
+      "byte": 210251592,
+      "data_dati": "2026-11-27T12:23:45Z",
+      "sha256_sorgente": null,
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/satellites/bsp/sat441l.bsp",
+      "richiesta": null,
+      "licenza": "NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione",
+      "citazione": "NASA/JPL Solar System Dynamics, effemeride dei satelliti SAT441 (ssd.jpl.nasa.gov, file sat441l.bsp)"
+    },
+    "satelliti_urano.bsp": {
+      "sha256": "ed121d0730a78483f62c5d3e1e44bb75dedfb25326a91b4ca53908d35af20869",
+      "byte": 123813264,
+      "data_dati": "2026-11-27T12:25:09Z",
+      "sha256_sorgente": null,
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/satellites/bsp/ura184.bsp",
+      "richiesta": null,
+      "licenza": "NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione",
+      "citazione": "NASA/JPL Solar System Dynamics, effemeride dei satelliti URA184 (ssd.jpl.nasa.gov, file ura184.bsp)"
+    },
+    "satelliti_nettuno.bsp": {
+      "sha256": "eb7fa1262dec0000e8a85b5f3595091643e321cf66c243d98e6f44836354a9e1",
+      "byte": 103037096,
+      "data_dati": "2026-11-27T12:25:47Z",
+      "sha256_sorgente": null,
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/satellites/bsp/nep098.bsp",
+      "richiesta": null,
+      "licenza": "NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione",
+      "citazione": "NASA/JPL Solar System Dynamics, effemeride dei satelliti NEP098 (ssd.jpl.nasa.gov, file nep098.bsp)"
+    },
+    "satelliti_plutone.bsp": {
+      "sha256": "8b300d38a8701ac926f2057add6e2da489d4d4e1f67eae864f851e0438f3af05",
+      "byte": 29235520,
+      "data_dati": "2026-11-27T12:26:14Z",
+      "sha256_sorgente": null,
+      "url": "https://ssd.jpl.nasa.gov/ftp/eph/satellites/bsp/plu060.bsp",
+      "richiesta": null,
+      "licenza": "NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione",
+      "citazione": "NASA/JPL Solar System Dynamics, effemeride dei satelliti PLU060 (ssd.jpl.nasa.gov, file plu060.bsp)"
+    },
+    "gcns.npz": {
+      "sha256": "c2fe390b7b463e92c862cb967d68bf400007512ce9023a434f1c8e009357318c",
+      "byte": 26220110,
+      "data_dati": "2026-11-25T11:05:49Z",
+      "sha256_sorgente": "c308b99be05c10ed885c733484c9a815c39a2a083aa353cb8fd2267e2a2c672b",
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "richiesta": {
+        "REQUEST": "doQuery",
+        "LANG": "ADQL",
+        "FORMAT": "csv",
+        "MAXREC": "400000",
+        "QUERY": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, phot_g_mean_mag, phot_bp_mean_mag, phot_rp_mean_mag, adoptedrv, wd_prob, dist_50 FROM external.gaiaedr3_gcns_main_1"
+      },
+      "licenza": "CC BY-NC 3.0 IGO (dati Gaia, ESA)",
+      "citazione": "Gaia Collaboration, Smart, R. L. et al. 2021, A&A 649, A6; dati della missione Gaia dell'ESA, elaborati dal Gaia DPAC"
+    },
+    "hyg.npz": {
+      "sha256": "c874a20473cf542a316ff14c692fc73e510797d519036975cd6a919b0d7acf94",
+      "byte": 1653970,
+      "data_dati": "2026-11-25T11:06:01Z",
+      "sha256_sorgente": "d9f69fd86bbf90a4e4d52b4c5c53eacfa6dfc0bfdef85bfd94f095e0bebe4ebd",
+      "url": "https://raw.githubusercontent.com/astronexus/HYG-Database/main/hyg/CURRENT/hygdata_v41.csv",
+      "richiesta": null,
+      "licenza": "CC BY-SA 4.0",
+      "citazione": "HYG Stellar Database v4.1, D. Nash (astronexus); Hipparcos, van Leeuwen 2007"
+    },
+    "esopianeti.csv": {
+      "sha256": "07f2a55eb1660b4f85c22b5e32177050ab690e3e3d382a2140e506a7887e9449",
+      "byte": 2481225,
+      "data_dati": "2026-11-25T11:06:05Z",
+      "sha256_sorgente": "07f2a55eb1660b4f85c22b5e32177050ab690e3e3d382a2140e506a7887e9449",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "richiesta": {
+        "format": "csv",
+        "query": "select pl_name,hostname,gaia_dr3_id,sy_dist,ra,dec,sy_snum,sy_pnum,st_mass,st_rad,st_teff,st_lum,st_age,sy_vmag,pl_orbper,pl_orbsmax,pl_orbeccen,pl_orbincl,pl_orblper,pl_bmasse,pl_bmassprov,pl_rade,pl_tranmid,disc_year,discoverymethod,pl_orbper_reflink from pscomppars"
+      },
+      "licenza": "NASA Exoplanet Archive (NASA/Caltech-IPAC), con il ringraziamento richiesto dall'archivio",
+      "citazione": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program; Christiansen et al. 2025, PSJ, doi:10.3847/PSJ/ade3c2"
+    },
+    "gaia_dr3_g12.npz": {
+      "sha256": "1d3d4df571c5a27aa5f995b78f518de59d37c0d3575222a26e34e2bbcfd40728",
+      "byte": 132991002,
+      "data_dati": "2026-11-25T13:39:39Z",
+      "sha256_sorgente": "08108188edcea3ef489949637a4a1e6806d95737c67b84f8815d6c9641ba4bef",
+      "url": "https://gaia.ari.uni-heidelberg.de/tap/sync",
+      "richiesta": {
+        "QUERY": "SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmdec, radial_velocity, phot_g_mean_mag, bp_rp FROM gaiadr3.gaia_source WHERE source_id in [k PASSO, (k+1) PASSO) AND phot_g_mean_mag < 12 AND parallax_over_error > 5",
+        "zone": 768,
+        "PASSO": 9007199254740992,
+        "url_alternativi": [
+          "https://gea.esac.esa.int/tap-server/tap/sync"
+        ],
+        "esclusione": "parallax > 10.0 mas (stelle del GCNS)"
+      },
+      "licenza": "CC BY-NC 3.0 IGO (dati Gaia, ESA)",
+      "citazione": "Gaia Collaboration, Vallenari, A. et al. 2023, A&A 674, A1; dati della missione Gaia dell'ESA, elaborati dal Gaia DPAC"
+    },
+    "nebulose_aperte.npz": {
+      "sha256": "865484fcbcdc528c7ecb8bc444431bb39121be1655761850d8571587c48256e8",
+      "byte": 40697,
+      "data_dati": "2026-11-28T06:52:18Z",
+      "sha256_sorgente": "865484fcbcdc528c7ecb8bc444431bb39121be1655761850d8571587c48256e8",
+      "url": "https://raw.githubusercontent.com/mattiaverga/OpenNGC/master/database_files/NGC.csv",
+      "richiesta": null,
+      "licenza": "OpenNGC: CC BY-SA 4.0; Ranasinghe e Leahy 2023: CC BY 4.0; le parallassi riportate da OpenNGC sono di origine Gaia (CC BY-NC 3.0 IGO)",
+      "citazione": "OpenNGC, M. Verga, github.com/mattiaverga/OpenNGC; Ranasinghe & Leahy 2023, ApJS 265, 53; VizieR: Ochsenbein, Bauer & Marcout 2000, A&AS 143, 23"
+    },
+    "piccoli_corpi.npz": {
+      "sha256": "da0c6f04cd73020823c84c0a812d722964b96b9d7f461383832564b7332d9b40",
+      "byte": 71370783,
+      "data_dati": "2026-11-25T16:25:34Z",
+      "sha256_sorgente": "c479df13ffe89bc4fb6fef6081c56ddf3b03c16a7c3605c8b568e91a6100d8be",
+      "url": "https://ssd.jpl.nasa.gov/dat/ELEMENTS.NUMBR.gz",
+      "richiesta": null,
+      "licenza": "NASA/JPL, nessuna condizione indicata dalla pagina di distribuzione",
+      "citazione": "NASA/JPL Solar System Dynamics (ssd.jpl.nasa.gov), tabelle ELEMENTS.NUMBR, ELEMENTS.UNNUM ed ELEMENTS.COMET"
+    }
+  }
+}

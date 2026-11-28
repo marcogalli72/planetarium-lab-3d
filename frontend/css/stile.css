@@ -1,0 +1,329 @@
+:root {
+  --fondo: #05070d;
+  --superficie: rgba(14, 19, 32, 0.92);
+  --superficie-2: #161d2e;
+  --bordo: #26304a;
+  --testo: #e6e9f2;
+  --testo-2: #9aa3ba;
+  --accento: #6ea8ff;
+  --accento-2: #ffe28a;
+  --ok: #5ed39a;
+  --ko: #ff7a7a;
+  --modificato: #ffa45c;
+  --raggio: 10px;
+  --piede: 52px;   /* altezza del piede, aggiornata da main.js quando va a capo */
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--testo); overflow: hidden; }
+button, input, select { font: inherit; color: inherit; }
+
+button {
+  background: var(--superficie-2); border: 1px solid var(--bordo); border-radius: 8px;
+  padding: 6px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--accento); }
+button.attivo, button.primario { background: var(--accento); border-color: var(--accento); color: #06101f; font-weight: 600; }
+input, select { background: var(--superficie-2); border: 1px solid var(--bordo); border-radius: 8px; padding: 6px 10px; }
+
+.barra {
+  position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 10;
+  display: flex; align-items: center; gap: 16px; padding: 0 16px;
+  background: linear-gradient(var(--superficie), rgba(14, 19, 32, 0.6));
+  border-bottom: 1px solid var(--bordo);
+}
+.marchio { display: flex; align-items: center; gap: 10px; }
+.marchio img { height: 40px; width: 40px; object-fit: contain; }
+.marchio h1 { margin: 0; font-size: 18px; letter-spacing: 0.04em; }
+.marchio p { margin: 0; font-size: 12px; color: var(--testo-2); }
+.cerca { flex: 1 1 240px; min-width: 180px; max-width: 340px; margin-left: auto; }
+.cerca input { width: 100%; }
+.strumenti { display: flex; align-items: center; gap: 6px; }
+.strumenti > button, .strumenti select, .lingua button { font-size: 13px; padding: 6px 10px; }
+.nome-corto { display: none; }
+/* schermi medi: sigla al posto del nome, niente sottotitolo, «Dimensioni» solo per i lettori di schermo */
+@media (max-width: 1600px) {
+  .nome-lungo, .marchio p { display: none; }
+  .nome-corto { display: inline; }
+  .etichetta-scala { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+.dialogo.info { width: min(760px, calc(100% - 32px)); }
+.dichiarazione-legale { font-size: 13px; color: var(--testo-2); border-left: 3px solid var(--bordo); padding-left: 12px; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.dichiarazione-casella { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0; font-weight: 600; }
+.info-testa { display: flex; align-items: center; gap: 14px; margin: 6px 0 12px; }
+.info-logo { width: 72px; height: 72px; object-fit: contain; }
+.info-nome { margin: 0; font-size: 18px; font-weight: 600; }
+.info-sigla { color: var(--testo-2); font-weight: 400; }
+.dialogo.info a { color: var(--accento); }
+.scala { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--testo-2); }
+.lingua { display: flex; }
+.lingua button { border-radius: 0; padding: 6px 9px; }
+.lingua button:first-child { border-radius: 8px 0 0 8px; }
+.lingua button:last-child { border-radius: 0 8px 8px 0; }
+
+#vista { position: fixed; inset: 0; }
+#vista canvas { display: block; width: 100%; height: 100%; }
+/* i nomi si fermano al bordo della barra in basso invece di trasparire sotto di essa */
+#etichette { position: absolute; inset: 0 0 var(--piede) 0; pointer-events: none; overflow: hidden; }
+.etichetta {
+  position: absolute; left: 0; top: 0; pointer-events: auto;
+  display: flex; align-items: center; gap: 6px; padding: 0 6px 0 0;
+  background: none; border: none; border-radius: 0; font-size: 12px; color: var(--testo-2);
+  /* contorno scuro a piu' strati: il nome resta leggibile anche sopra il bulbo o una nebulosa chiara */
+  margin: -6px 0 0 -6px; white-space: nowrap;
+  text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 3px #000, 1px 1px 2px #000;
+}
+.etichetta:hover, .etichetta.selezionata { color: var(--testo); }
+/* nome coperto da uno piu' importante (scena.js, diradamento): resta il punto */
+.etichetta.diradata .nome { visibility: hidden; }
+/* punto minore caduto sul nome di un oggetto maggiore: a questa distanza sparisce tutta l'etichetta */
+.etichetta.sparita { visibility: hidden; pointer-events: none; }
+.etichetta.in-misura { color: var(--accento-2); }
+.etichetta .punto { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6); }
+.etichetta.selezionata .punto { box-shadow: 0 0 0 2px var(--accento); }
+.etichetta.tipo-stella .nome { color: #ffe9b8; }
+.punto.grande { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+
+.striscia {
+  position: absolute; bottom: calc(var(--piede) + 40px); left: 50%; transform: translateX(-50%); max-width: calc(100% - 32px); text-align: center;
+  background: rgba(40, 34, 14, 0.85); border: 1px solid var(--accento-2); color: var(--accento-2);
+  padding: 6px 14px; border-radius: 999px; font-size: 13px;
+}
+.interruttore-navigazione { position: absolute; left: 16px; top: 76px; z-index: 5; font-size: 13px; padding: 5px 12px; }
+.interruttore-navigazione::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; border: 1px solid currentColor; vertical-align: 1px; }
+.interruttore-navigazione.attivo::before { background: currentColor; }
+/* solo navigazione: i nomi non si cliccano e lasciano passare il trascinamento (non durante la misura) */
+body.solo-navigazione:not(.misurando) .etichetta { pointer-events: none; }
+
+.riquadro {
+  position: fixed; z-index: 11; background: var(--superficie); border: 1px solid var(--bordo);
+  border-radius: var(--raggio); padding: 14px 16px; backdrop-filter: blur(6px);
+}
+.riquadro header, .dialogo header { display: flex; align-items: center; gap: 10px; }
+.riquadro h2, .dialogo h2 { margin: 0; font-size: 18px; }
+.riquadro h3 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--testo-2); }
+.chiudi { margin-left: auto; padding: 2px 9px; font-size: 18px; line-height: 1; }
+#pannello { top: 76px; right: 16px; width: 400px; max-height: calc(100% - 98px - var(--piede)); overflow: auto; }
+#pannello .tipo { margin: 2px 0 0; font-size: 13px; color: var(--testo-2); }
+#pannello .primario { margin-top: 12px; width: 100%; }
+/* i riquadri di sinistra partono sotto il pulsante «Solo navigazione», che resta raggiungibile */
+#misura { top: 118px; left: 16px; width: 330px; }
+#piccoli { bottom: calc(var(--piede) + 32px); left: 16px; width: 320px; max-height: calc(100vh - 128px - var(--piede)); overflow-y: auto; }
+.scelta-piccoli { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 13px; cursor: pointer; }
+.scelta-piccoli .conta { margin-left: auto; color: var(--testo-2); font-variant-numeric: tabular-nums; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 400; color: var(--testo-2); padding: 4px 8px 4px 0; vertical-align: top; }
+td { padding: 4px 0; font-variant-numeric: tabular-nums; vertical-align: top; }
+td.fonte { font-size: 11px; color: var(--testo-2); padding-left: 8px; max-width: 120px; overflow-wrap: anywhere; }
+.nota { font-size: 12px; color: var(--testo-2); line-height: 1.45; }
+.natura { padding: 1px 7px; border-radius: 999px; font-size: 11px; }
+.natura.misurato, .natura.fotografica { background: rgba(94, 211, 154, 0.15); color: var(--ok); }
+.natura.indicativa { background: rgba(255, 226, 138, 0.15); color: var(--accento-2); }
+
+.tempo {
+  position: fixed; inset: auto 0 0 0; min-height: 52px; z-index: 10;
+  /* su schermi stretti i comandi vanno a capo invece di uscire dallo schermo */
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 16px;
+  background: linear-gradient(rgba(14, 19, 32, 0.6), var(--superficie)); border-top: 1px solid var(--bordo);
+  font-size: 13px;
+}
+.tempo form { display: flex; align-items: center; gap: 8px; flex: none; }
+.tempo label { white-space: nowrap; }
+.secondario { color: var(--testo-2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.info-tempo { display: flex; flex-direction: column; line-height: 1.25; margin-left: auto; }
+.info-tempo .secondario { font-size: 11px; }
+
+.velo { position: fixed; inset: 0; z-index: 20; background: rgba(2, 4, 9, 0.75); display: grid; place-items: center; }
+.velo[hidden], [hidden] { display: none !important; }
+.dialogo {
+  background: var(--superficie-2); border: 1px solid var(--bordo); border-radius: 14px;
+  padding: 20px 24px; width: min(920px, calc(100% - 32px)); max-height: calc(100% - 64px); overflow: auto;
+}
+.dialogo.piccolo { width: min(440px, calc(100% - 32px)); text-align: center; }
+.logo-grande { width: 96px; height: 96px; object-fit: contain; }
+.dialogo section { margin-top: 18px; }
+.dialogo h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; margin: 0 0 6px; }
+table.dati th { color: var(--testo-2); border-bottom: 1px solid var(--bordo); font-size: 12px; }
+table.dati td { border-bottom: 1px solid rgba(38, 48, 74, 0.5); padding: 5px 8px 5px 0; }
+.esito { font-size: 12px; padding: 2px 9px; border-radius: 999px; }
+.esito.ok { background: rgba(94, 211, 154, 0.15); color: var(--ok); }
+.esito.ko { background: rgba(255, 122, 122, 0.15); color: var(--ko); }
+.barra-avanzamento { height: 6px; background: var(--fondo); border-radius: 3px; overflow: hidden; margin-top: 12px; }
+#preparazione-barra { height: 100%; width: 0; background: var(--accento); transition: width 0.4s; }
+
+.avviso {
+  position: fixed; bottom: calc(var(--piede) + 18px); left: 50%; transform: translateX(-50%); z-index: 30;
+  background: var(--superficie-2); border: 1px solid var(--ko); padding: 10px 16px; border-radius: 10px; font-size: 14px;
+}
+
+@media (max-width: 1200px) {
+  .tempo .secondario:last-child { display: none; }
+}
+@media (max-width: 1000px) {
+  #intervallo { display: none; }
+}
+@media (max-width: 900px) {
+  .marchio p { display: none; }
+  #pannello, #misura, #laboratorio { left: 16px; right: 16px; width: auto; top: auto; bottom: calc(var(--piede) + 12px); max-height: 50%; overflow: auto; }
+  .barra { overflow-x: auto; }
+  .cerca { min-width: 140px; }
+  .tempo { overflow-x: auto; }
+  #data-tdb { display: none; }
+}
+@media (max-width: 600px) {
+  .marchio h1 { display: none; }
+  /* la fonte va sotto il valore invece che in una terza colonna */
+  #pannello tr { display: grid; grid-template-columns: 45% 55%; }
+  #pannello td.fonte { grid-column: 2; padding-left: 0; max-width: none; }
+}
+
+.campi-misura { display: grid; gap: 8px; margin: 10px 0; }
+.campo-misura { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; font-size: 13px; color: var(--testo-2); }
+.campo-misura select { width: 100%; }
+.campo-misura.prossimo select { border-color: var(--accento-2); box-shadow: 0 0 0 2px rgba(255, 226, 138, 0.25); }
+body.misurando .etichetta .nome { text-decoration: underline dotted rgba(255, 226, 138, 0.6); text-underline-offset: 3px; }
+body.misurando #vista { cursor: crosshair; }
+
+.comandi-sim { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; }
+button.icona { min-width: 38px; padding: 6px 8px; letter-spacing: -2px; }
+button.icona.indietro { background: #3b2a12; border-color: var(--accento-2); color: var(--accento-2); }
+.spunta { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--testo-2); white-space: nowrap; }
+#info-sim { min-width: 0; flex: 1 1 0; white-space: normal; }
+#info-sim:empty { display: none; }
+#info-sim .fuori { color: var(--accento-2); }
+
+/* esperimenti */
+.natura.modificato { background: rgba(255, 164, 92, 0.16); color: var(--modificato); }
+#info-sim .modificato { color: var(--modificato); }
+.etichetta.modificato .nome { color: var(--modificato); }
+button.esperimento { border-color: var(--modificato); color: var(--modificato); }
+button.esperimento.attivo { background: var(--modificato); color: #1f1206; }
+#laboratorio { top: 118px; left: 16px; width: 360px; max-height: calc(100% - 140px - var(--piede)); overflow-y: auto; overflow-x: hidden; }
+.campo-lab, .campo-esp { display: grid; grid-template-columns: 1fr 150px; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; color: var(--testo-2); }
+.campo-lab select, .campo-esp input { width: 100%; }
+/* un menu con voci lunghe va sotto la sua etichetta, per intero */
+.campo-lab:has(select) { grid-template-columns: 1fr; gap: 4px; }
+#laboratorio .spunta { margin: 6px 0; font-size: 13px; }
+.azioni { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.azioni .primario { width: auto; margin: 0; }
+.riga-scenari { display: flex; gap: 8px; }
+.riga-scenari select { flex: 1; min-width: 0; }
+ul.modifiche { list-style: none; margin: 4px 0 8px; padding: 0; font-size: 13px; }
+ul.modifiche li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(38, 48, 74, 0.6); }
+ul.modifiche li span { flex: 1; }
+.chiudi.piccolo { font-size: 14px; padding: 1px 7px; margin-left: 0; }
+.descrizione-scenario { font-size: 13px; line-height: 1.45; background: rgba(255, 164, 92, 0.08); border: 1px solid rgba(255, 164, 92, 0.35); border-radius: 8px; padding: 8px 10px; }
+.esperimento-corpo { margin-top: 8px; border-top: 1px solid var(--bordo); }
+#pannello .esperimento-corpo .primario { margin-top: 0; width: auto; }
+
+/* tappa 4: vicinato stellare */
+.etichetta.tipo-stella-lontana { font-size: 11px; opacity: 0.85; }
+.etichetta.tipo-stella-lontana .punto { width: 6px; height: 6px; }
+.etichetta.con-pianeti .nome::after { content: " ◦"; color: var(--accento); }
+.mag-limite { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--testo-2); }
+.mag-limite input { width: 90px; padding: 0; }
+.mag-limite output { min-width: 2.5em; color: var(--testo); }
+table.dati.compatta { font-size: 12px; }
+table.dati.compatta td, table.dati.compatta th { padding: 3px 5px; }
+#pannello a { color: var(--accento); }
+#pannello button + button { margin-top: 8px; width: 100%; }
+#pannello table.dati.compatta tr { display: table-row; }
+ul.esiti { font-size: 13px; padding-left: 18px; }
+#ver-fonti code { font-size: 12px; }
+
+/* Tappa 5: Galassia */
+.striscia.alta { bottom: calc(var(--piede) + 80px); }
+.etichetta.tipo-galassia .nome { color: #ffcf9a; }
+.etichetta.tipo-buco-nero .nome { color: #dcc0ff; }
+.etichetta.tipo-nebulosa .nome { color: #ffd6e0; }
+svg.curva { width: 100%; height: auto; display: block; margin: 4px 0; }
+svg.curva text { fill: var(--testo-2); font-size: 10px; }
+.legenda { font-size: 11px; color: var(--testo-2); margin: 2px 0 8px; }
+.scelte-gruppo { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 8px; }
+.scelte-gruppo label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--testo-2); }
+.scelte-gruppo select { max-width: 62%; }
+#pannello tr.evidenziata th { color: #ffcf9a; }
+#pannello tr th[colspan] { text-align: left; padding-top: 8px; font-weight: 600; }
+.azioni.centrate { justify-content: center; margin-top: 16px; }
+#partenza-testo { text-align: left; font-size: 14px; color: var(--testo-2); }
+
+/* esperimenti sugli asteroidi: Apophis 2029 e lacune di Kirkwood */
+.ap-comandi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.ap-comandi input[type="number"] { width: 90px; }
+#pannello .ap-comandi .primario { margin-top: 0; width: auto; }
+.kw-grafico { width: 100%; height: auto; margin: 8px 0; font-size: 11px; }
+.kw-grafico text { fill: var(--testo-2); }
+.kw-barre { fill: rgba(205, 187, 156, 0.55); stroke: rgba(205, 187, 156, 0.9); stroke-width: 0.6; }
+.kw-asse { stroke: var(--testo-2); stroke-width: 1; }
+.kw-griglia { stroke: var(--bordo); stroke-width: 0.6; }
+.kw-lacuna { stroke: var(--ko); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.kw-gruppo { stroke: var(--ok); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.kw-grafico .kw-lacuna-t { fill: var(--ko); font-weight: 600; }
+.kw-grafico .kw-gruppo-t { fill: var(--ok); font-weight: 600; }
+.kw-chiave { display: inline-block; width: 14px; height: 0; border-top: 2px dashed; vertical-align: middle; }
+.kw-chiave.lacuna { border-color: var(--ko); }
+.kw-chiave.gruppo { border-color: var(--ok); }
+
+/* Dalla stella al buco nero */
+.cl-comandi { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 8px 0; }
+.cl-comandi input[type=range] { width: 220px; vertical-align: middle; }
+.cl-tempo { width: 100%; }
+.cl-vista { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; align-items: start; margin: 6px 0; }
+.cl-stella { width: 100%; aspect-ratio: 1; border: 1px solid var(--bordo); border-radius: 8px; display: block; }
+.cl-hr, .cl-curva { width: 100%; display: block; }
+.cl-hr text, .cl-curva text { fill: var(--testo); opacity: 0.8; font-size: 11px; }
+.cl-traccia { fill: none; stroke: rgba(160, 170, 190, 0.45); stroke-width: 1.5; }
+.cl-fatto { fill: none; stroke: #ffcf7a; stroke-width: 2; }
+.cl-punto { fill: #fff; stroke: #ffcf7a; stroke-width: 2; }
+.cl-rapid { fill: none; stroke: #c58bff; stroke-width: 2; }
+.cl-delayed { fill: none; stroke: #7fd3a0; stroke-width: 2; stroke-dasharray: 6 4; }
+.cl-soglia { stroke: #8fd3ff; stroke-dasharray: 3 3; }
+.cl-curva .cl-soglia-t { fill: #8fd3ff; }
+.cl-scelta { stroke: #ffcf7a; stroke-width: 1.5; }
+.cl-chiave { display: inline-block; width: 16px; height: 0; border-top: 2px solid #c58bff; vertical-align: middle; }
+.cl-chiave.delayed { border-top: 2px dashed #7fd3a0; }
+.cl-stato th { text-align: left; font-weight: normal; opacity: 0.75; }
+.fo-hr { width: 100%; aspect-ratio: 1; border: 1px solid var(--bordo); border-radius: 8px; display: block; }
+.fo-avviso { border: 1px solid #ffcf7a; border-radius: 8px; padding: 6px 10px; }
+.fo-segno { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: middle; }
+.fo-segno.nb { background: rgba(220,230,255,0.75); width: 4px; height: 4px; border-radius: 0; }
+.fo-segno.ns { background: #8fd3ff; }
+.fo-segno.bh { background: #000; border: 1px solid #c58bff; }
+.fo-segno.nc { border: 1px solid rgba(160,160,160,0.8); }
+.fo-segno.gas { background: rgba(214,120,170,0.7); width: 4px; height: 4px; border-radius: 0; }
+.cl-esito { border: 1px solid var(--bordo); border-radius: 8px; padding: 4px 10px; margin: 8px 0; }
+
+/* Pianeta Nove */
+.p9-polare { display: block; width: 100%; max-width: 380px; margin: 8px auto; }
+.p9-polare text { fill: var(--testo); opacity: 0.8; font-size: 12px; }
+.p9-cerchio { fill: none; stroke: var(--bordo); }
+.p9-settore { fill: rgba(205, 187, 156, 0.22); }
+.p9-pianeta { stroke: #ff6b5a; stroke-width: 2; stroke-dasharray: 6 4; }
+.p9-polare .p9-pianeta-t { fill: #ff6b5a; }
+.p9-chiave { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.p9-oggetto { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline dotted; cursor: pointer; }
+
+/* Gliese 710 nella nube di Oort */
+.g7-barra { fill: rgba(205, 187, 156, 0.7); }
+.g7-rif { fill: rgba(255, 122, 122, 0.12); }
+.g7-rif-l { stroke: var(--ko); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.kw-grafico .g7-rif-t { fill: var(--ko); }
+.g7-conf { fill: rgba(94, 211, 154, 0.12); }
+.g7-conf-l { stroke: var(--ok); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.kw-grafico .g7-conf-t { fill: var(--ok); }
+.g7-piano { display: block; width: 100%; max-width: 560px; aspect-ratio: 1; margin: 8px auto; border: 1px solid var(--bordo); border-radius: 8px; }
+
+/* esperimento dell'orizzonte degli eventi */
+.dialogo.largo { width: min(1180px, 96vw); }
+.or-vista { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 14px; align-items: start; margin: 8px 0; }
+@media (max-width: 860px) { .or-vista { grid-template-columns: 1fr; } }
+.or-canvas { width: 100%; aspect-ratio: 4 / 3; display: block; border: 1px solid var(--bordo); border-radius: 8px; background: #000; cursor: grab; touch-action: none; }
+.or-canvas:active { cursor: grabbing; }
+.or-comandi { display: flex; flex-direction: column; gap: 6px; }
+.or-comandi h3 { margin: 10px 0 2px; }
+.or-riga { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.or-riga input[type=range] { width: 100%; }
+.or-comandi select { max-width: 100%; }

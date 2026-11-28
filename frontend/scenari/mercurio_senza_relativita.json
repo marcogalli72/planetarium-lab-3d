@@ -1,0 +1,20 @@
+{
+  "formato": "planetarium-scenario",
+  "versione": 1,
+  "titolo": {
+    "it": "Mercurio senza relatività",
+    "en": "Mercury without relativity"
+  },
+  "descrizione": {
+    "it": "Stessa partenza, ma senza relatività generale. Le sagome tratteggiate seguono il Sistema Solare con la fisica completa: dopo pochi secoli Mercurio è in ritardo di migliaia di chilometri, mentre gli altri pianeti quasi coincidono.",
+    "en": "Same start, but without general relativity. The dashed outlines follow the Solar System with full physics: after a few centuries Mercury lags by thousands of kilometres, while the other planets almost coincide."
+  },
+  "data_utc": "2026-01-01T00:00:00Z",
+  "satelliti": false,
+  "effetti": {
+    "relativita": "nessuna"
+  },
+  "modifiche": {},
+  "confronto": true,
+  "velocita": 36525
+}

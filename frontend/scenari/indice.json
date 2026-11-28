@@ -1,0 +1,58 @@
+[
+  {
+    "file": "mercurio_senza_relativita.json",
+    "titolo": {
+      "it": "Mercurio senza relatività",
+      "en": "Mercury without relativity"
+    }
+  },
+  {
+    "file": "giove_stella.json",
+    "titolo": {
+      "it": "Giove grande come una stella nana",
+      "en": "Jupiter as massive as a dwarf star"
+    }
+  },
+  {
+    "file": "luna_vicina.json",
+    "titolo": {
+      "it": "La Luna a metà distanza",
+      "en": "The Moon at half distance"
+    }
+  },
+  {
+    "file": "terra_gigante.json",
+    "titolo": {
+      "it": "Una Terra larga quanto l'orbita della Luna",
+      "en": "An Earth as wide as the Moon's orbit"
+    }
+  },
+  {
+    "file": "sole_leggero.json",
+    "titolo": {
+      "it": "Il Sole perde metà della massa",
+      "en": "The Sun loses half of its mass"
+    }
+  },
+  {
+    "file": "sole_gigante.json",
+    "titolo": {
+      "it": "Il Sole diventa una gigante rossa",
+      "en": "The Sun becomes a red giant"
+    }
+  },
+  {
+    "file": "stella_massa_e_mezza.json",
+    "titolo": {
+      "it": "Un Sole di una massa solare e mezza",
+      "en": "A Sun of one and a half solar masses"
+    }
+  },
+  {
+    "file": "galassia_senza_materia_oscura.json",
+    "titolo": {
+      "it": "La Via Lattea senza materia oscura",
+      "en": "The Milky Way without dark matter"
+    }
+  }
+]

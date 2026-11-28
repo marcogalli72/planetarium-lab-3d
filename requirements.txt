@@ -1,0 +1,21 @@
+# reboundx==5.1.0 si installa nel Dockerfile, compilato contro questa versione di rebound
+fastapi==0.115.6
+websockets==14.1
+rebound==5.2.3
+uvicorn==0.34.0
+skyfield==1.55
+numpy==2.2.1
+galpy==1.12.1
+astropy==8.0.3
+scipy==1.18.1
+
+# formule SSE di Hurley, Pols e Tout (2000) nel codice di COSMIC (licenza MIT): sostituto di MIST
+cosmic-popsynth==4.3.6
+# dipendenze di COSMIC, fissate alle versioni provate
+pandas==3.0.6
+tables==3.11.1
+h5py==3.16.0
+schwimmbad==0.4.2
+tqdm==4.70.1
+dill==0.4.1
+configparser==7.3.0
