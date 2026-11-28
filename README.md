@@ -1,6 +1,12 @@
 # Planetarium Lab 3D (PL3D)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24624559.svg)](https://doi.org/10.5281/zenodo.24624559)
+
 Marco Galli ([ORCID 0009-0000-2569-1168](https://orcid.org/0009-0000-2569-1168)), Hit It Off, 2026. Versione 1.0.0. Realizzato con l'aiuto di Claude Opus 5.5 (Anthropic).
+
+Articolo di presentazione, in inglese, con le istruzioni di installazione: Galli M. (2026), *Planetarium Lab 3D: a free and verifiable astronomy experiment bench, from the Solar System to the expanding Universe*, versione 1.0.0, Zenodo, [doi:10.5281/zenodo.24624559](https://doi.org/10.5281/zenodo.24624559).
+
+*Presentation article, in English, with the installation instructions: Galli M. (2026), Planetarium Lab 3D: a free and verifiable astronomy experiment bench, from the Solar System to the expanding Universe, version 1.0.0, Zenodo, [doi:10.5281/zenodo.24624559](https://doi.org/10.5281/zenodo.24624559).*
 
 Banco di esperimenti astronomici in tre dimensioni, con fisica calcolata dalle librerie scientifiche di riferimento. Italiano e inglese.
 
